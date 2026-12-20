@@ -1,0 +1,6 @@
+.pio/
+__pycache__/
+out/*.pt
+data/prose.txt
+data/tok_train.txt
+data/*.bin

@@ -1,0 +1,78 @@
+stage 1: 1.75M params, 3000 iters, lr 0.002
+num decayed parameter tensors: 36, with 1,751,040 parameters
+num non-decayed parameter tensors: 11, with 1,760 parameters
+using fused AdamW: False
+it 0 prophecy-val 6.960 prose 6.964 1s
+  0 loss 6.961
+  50 loss 5.347
+  100 loss 4.212
+  150 loss 3.818
+  200 loss 3.627
+it 250 prophecy-val 1.205 prose 3.868 108s
+  250 loss 3.517
+  300 loss 3.347
+  350 loss 3.273
+  400 loss 3.186
+  450 loss 3.183
+it 500 prophecy-val 0.792 prose 3.603 220s
+  500 loss 3.102
+  550 loss 3.081
+  600 loss 3.072
+  650 loss 3.051
+  700 loss 2.993
+it 750 prophecy-val 0.748 prose 3.411 330s
+  750 loss 2.961
+  800 loss 2.926
+  850 loss 2.961
+  900 loss 2.975
+  950 loss 2.930
+it 1000 prophecy-val 0.755 prose 3.320 444s
+  1000 loss 2.860
+  1050 loss 2.854
+  1100 loss 2.783
+  1150 loss 2.861
+  1200 loss 2.908
+it 1250 prophecy-val 0.764 prose 3.261 551s
+  1250 loss 2.915
+  1300 loss 2.839
+  1350 loss 2.807
+  1400 loss 2.795
+  1450 loss 2.828
+it 1500 prophecy-val 0.718 prose 3.157 660s
+  1500 loss 2.769
+  1550 loss 2.806
+  1600 loss 2.816
+  1650 loss 2.682
+  1700 loss 2.787
+it 1750 prophecy-val 0.735 prose 3.147 766s
+  1750 loss 2.771
+  1800 loss 2.740
+  1850 loss 2.710
+  1900 loss 2.630
+  1950 loss 2.756
+it 2000 prophecy-val 0.696 prose 3.061 874s
+  2000 loss 2.709
+  2050 loss 2.730
+  2100 loss 2.715
+  2150 loss 2.662
+  2200 loss 2.680
+it 2250 prophecy-val 0.671 prose 3.053 981s
+  2250 loss 2.740
+  2300 loss 2.738
+  2350 loss 2.704
+  2400 loss 2.636
+  2450 loss 2.662
+it 2500 prophecy-val 0.687 prose 3.017 1087s
+  2500 loss 2.662
+  2550 loss 2.749
+  2600 loss 2.673
+  2650 loss 2.676
+  2700 loss 2.667
+it 2750 prophecy-val 0.710 prose 2.996 1193s
+  2750 loss 2.701
+  2800 loss 2.617
+  2850 loss 2.683
+  2900 loss 2.673
+  2950 loss 2.622
+it 3000 prophecy-val 0.696 prose 3.000 1299s
+saved /home/user/oracle/out/stage1.pt

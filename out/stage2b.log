@@ -1,0 +1,14 @@
+stage 2: 1.75M params, 300 iters, lr 0.0005
+num decayed parameter tensors: 36, with 1,751,040 parameters
+num non-decayed parameter tensors: 11, with 1,760 parameters
+using fused AdamW: False
+it 0 prophecy-val 0.963 1s
+  0 loss 2.257
+  50 loss 1.882
+  100 loss 1.743
+  150 loss 1.596
+  200 loss 1.653
+it 250 prophecy-val 1.091 108s
+  250 loss 1.677
+it 300 prophecy-val 1.134 130s
+saved /home/user/oracle/out/stage2.pt
