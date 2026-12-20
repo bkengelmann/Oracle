@@ -13,8 +13,8 @@ a receipt prints a fresh prophecy letter by letter. It uses the same bad-line
 check and never prints a line it was taught word for word. After the first
 visit it works offline, and it can be added to the home screen.
 
-Performer controls: press and hold the top-left corner of the screen for
-about a second. Pick a card (value, then suit), or arm an exact line (a preset
+Performer controls: press and hold the top-left corner of the screen (or the
+title) for about a second. Pick a card (value, then suit), or arm an exact line (a preset
 or your own). The eye dips twice when armed, and a faint dot sits in the
 top-left corner until the next press uses it.
 

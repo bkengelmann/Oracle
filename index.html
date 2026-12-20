@@ -76,7 +76,7 @@
     background: radial-gradient(circle at 40% 35%, rgba(255,246,220,.35), transparent 55%);
   }
   .press.down { transform: translateY(3px) scale(.985); box-shadow: 0 0 0 6px #1a1310, 0 0 0 7px #3a2c1c, 0 4px 10px rgba(0,0,0,.7), inset 0 -2px 8px rgba(0,0,0,.4), inset 0 3px 4px rgba(255,240,200,.25); }
-  .press:disabled { filter: grayscale(.7) brightness(.45); cursor: default; }
+  .press:disabled { filter: brightness(.5) saturate(.7); cursor: default; }
   .hint { margin-top: 14px; font-size: 12px; letter-spacing: .4em; text-indent: .4em; color: #3e3644; font-variant: small-caps; min-height: 1.2em; text-align: center; }
 
   /* the printer */
@@ -450,11 +450,12 @@ $('close').addEventListener('click', closePanel);
 veil.addEventListener('click', closePanel);
 
 // long-press the top-left corner (about 2/3 of a second) to open the panel
+// (holding the title "The Oracle" does the same)
 let holdTimer = 0;
-const corner = $('corner');
-corner.addEventListener('pointerdown', (e) => { e.preventDefault(); clearTimeout(holdTimer); holdTimer = setTimeout(openPanel, 650); });
-['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => corner.addEventListener(ev, () => clearTimeout(holdTimer)));
-corner.addEventListener('contextmenu', (e) => e.preventDefault());
+for (const el of [$('corner'), document.querySelector('h1')]) {
+  el.addEventListener('pointerdown', (e) => { e.preventDefault(); clearTimeout(holdTimer); holdTimer = setTimeout(openPanel, 650); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => el.addEventListener(ev, () => clearTimeout(holdTimer)));
+}
 document.addEventListener('contextmenu', (e) => { if (!e.target.closest('textarea')) e.preventDefault(); });
 
 renderArmed(); renderCount(); renderSound();
