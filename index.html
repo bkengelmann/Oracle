@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07050a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Oracle">
+<title>The Oracle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="web/icon-192.png">
+<link rel="apple-touch-icon" href="web/icon-180.png">
+<style>
+  :root {
+    --void: #07050a;
+    --ash: #6f6470;
+    --brass: #c9a25a;
+    --brass-dim: #7d6440;
+    --paper: #eee8da;
+    --ink: #2b2723;
+    --lens-glow: 0;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; min-height: 100%;
+    background: var(--void);
+    color: var(--ash);
+    touch-action: manipulation;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+  }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 120% 70% at 50% 0%, #1c1222 0%, rgba(20,12,26,.6) 35%, transparent 70%),
+      radial-gradient(ellipse 90% 60% at 50% 110%, #120c0a 0%, transparent 70%),
+      var(--void);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 40px);
+  }
+  header { text-align: center; margin-bottom: 14px; }
+  h1 {
+    margin: 0; font-weight: normal; font-size: 15px;
+    letter-spacing: .62em; text-indent: .62em; color: var(--brass-dim);
+    font-variant: small-caps;
+  }
+  .sub { font-style: italic; font-size: 13px; color: #4a4250; margin-top: 6px; letter-spacing: .04em; }
+
+  /* the eye: twelve lights like the prop's NeoPixel ring */
+  .eye { position: relative; width: 190px; height: 190px; margin: 6px 0 22px; }
+  .eye .lens {
+    position: absolute; inset: 34px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 38% 32%, rgba(255,255,255,.08) 0 8%, transparent 18%),
+      radial-gradient(circle at 50% 50%, rgba(120,40,170,calc(var(--lens-glow) * .55)) 0%, rgba(30,8,40,calc(var(--lens-glow) * .4)) 45%, #050307 72%);
+    box-shadow: inset 0 0 30px #000, 0 0 0 1px #1d1620, 0 0 0 7px #0b080d, 0 0 0 8px #241b22;
+  }
+  .eye .px {
+    position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px;
+    border-radius: 50%; background: #120806;
+  }
+
+  /* the spectator's button */
+  .press {
+    position: relative; width: 116px; height: 116px; border-radius: 50%; border: 0; padding: 0;
+    background: radial-gradient(circle at 36% 30%, #f3dc9e 0%, #d4ac5c 22%, #9c7432 58%, #5a3f16 100%);
+    box-shadow: 0 0 0 6px #1a1310, 0 0 0 7px #3a2c1c, 0 10px 24px rgba(0,0,0,.7), inset 0 -6px 12px rgba(0,0,0,.35), inset 0 4px 6px rgba(255,240,200,.35);
+    cursor: pointer; touch-action: manipulation; transition: transform .08s, box-shadow .08s, filter .3s;
+  }
+  .press::after {
+    content: ""; position: absolute; inset: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(255,246,220,.35), transparent 55%);
+  }
+  .press.down { transform: translateY(3px) scale(.985); box-shadow: 0 0 0 6px #1a1310, 0 0 0 7px #3a2c1c, 0 4px 10px rgba(0,0,0,.7), inset 0 -2px 8px rgba(0,0,0,.4), inset 0 3px 4px rgba(255,240,200,.25); }
+  .press:disabled { filter: grayscale(.7) brightness(.45); cursor: default; }
+  .hint { margin-top: 14px; font-size: 12px; letter-spacing: .4em; text-indent: .4em; color: #3e3644; font-variant: small-caps; min-height: 1.2em; text-align: center; }
+
+  /* the printer */
+  .printer { margin-top: 26px; width: min(92vw, 380px); display: flex; flex-direction: column; align-items: center; }
+  .slot {
+    width: 100%; height: 16px; border-radius: 8px;
+    background: linear-gradient(#000, #120d0f 60%, #1f171a);
+    box-shadow: inset 0 3px 6px #000, 0 1px 0 #2c2226, 0 -1px 0 #050305;
+    position: relative; z-index: 2;
+  }
+  .chute { width: 100%; display: flex; justify-content: center; margin-top: -8px; position: relative; z-index: 1; min-height: 40px; }
+  .receipt {
+    width: calc(100% - 34px);
+    background: linear-gradient(180deg, #d9d2c3 0px, var(--paper) 14px, #f3eee3 60%, var(--paper));
+    color: var(--ink);
+    font-family: "Courier New", Courier, ui-monospace, monospace;
+    font-size: 16.5px; line-height: 1.42;
+    padding: 18px 18px 26px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.55);
+    transform-origin: 50% 0;
+    transition: transform .65s cubic-bezier(.4,.1,.6,1), opacity .65s;
+    -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+                  conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x;
+            mask: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat,
+                  conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 9px repeat-x;
+    text-shadow: 0 0 .4px rgba(43,39,35,.6);
+  }
+  .receipt .c { text-align: center; }
+  .receipt .rule { text-align: center; overflow: hidden; white-space: nowrap; opacity: .75; }
+  .receipt .body { font-weight: bold; margin: 12px 0; min-height: 1.42em; word-wrap: break-word; }
+  .receipt .caret { display: inline-block; width: .55em; height: 1em; vertical-align: -2px; background: rgba(43,39,35,.45); animation: blink .7s steps(1) infinite; }
+  .receipt .small { font-size: 14px; opacity: .8; }
+  .receipt.torn { transform: translateY(70px) rotate(-5deg); opacity: 0; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* the performer's hidden corner and panel */
+  .corner { position: fixed; left: 0; top: 0; width: 76px; height: calc(env(safe-area-inset-top) + 76px); z-index: 20; }
+  .armdot { position: fixed; left: calc(env(safe-area-inset-left) + 9px); top: calc(env(safe-area-inset-top) + 9px); width: 4px; height: 4px; border-radius: 50%; background: #5a2a0e; opacity: 0; transition: opacity .4s; z-index: 21; pointer-events: none; }
+  .armdot.on { opacity: .9; }
+  .veil { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 30; }
+  .veil.open { opacity: 1; pointer-events: auto; }
+  .panel {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 31;
+    background: #0c0a0e; border-top: 1px solid #2a2230;
+    padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px);
+    transform: translateY(105%); transition: transform .28s ease;
+    font-family: -apple-system, system-ui, sans-serif; color: #9d93a3; font-size: 14px;
+    max-height: 88vh; overflow-y: auto;
+  }
+  .panel.open { transform: none; }
+  .panel h2 { margin: 2px 0 10px; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #6c6272; font-weight: 600; }
+  .panel .status { color: #c9a25a; margin-bottom: 14px; min-height: 1.3em; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 8px; }
+  .suits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px; }
+  .panel button {
+    font: inherit; color: #cfc6d4; background: #17131b; border: 1px solid #2b2431; border-radius: 8px;
+    padding: 10px 0; touch-action: manipulation;
+  }
+  .panel button.sel { background: #3a2a14; border-color: #8a6a32; color: #f0dca8; }
+  .suits button { font-size: 22px; padding: 6px 0; }
+  .suits .red { color: #b5524a; }
+  .chips { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .chips button { text-align: left; padding: 9px 10px; font-size: 13px; }
+  .panel textarea {
+    width: 100%; min-height: 64px; resize: vertical; border-radius: 8px; border: 1px solid #2b2431;
+    background: #121015; color: #ddd3e2; font: 15px/1.35 -apple-system, system-ui, sans-serif; padding: 9px;
+    -webkit-user-select: text; user-select: text;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 18px; }
+  .row4 button { font-size: 12.5px; }
+</style>
+</head>
+<body>
+  <div class="corner" id="corner" aria-hidden="true"></div>
+  <div class="armdot" id="armdot"></div>
+
+  <header>
+    <h1>The Oracle</h1>
+    <div class="sub">ask nothing aloud</div>
+  </header>
+
+  <div class="eye" id="eye" aria-hidden="true"><div class="lens"></div></div>
+
+  <button class="press" id="press" aria-label="Press for a prophecy" disabled></button>
+  <div class="hint" id="hint">waking</div>
+
+  <div class="printer">
+    <div class="slot"></div>
+    <div class="chute" id="chute"></div>
+  </div>
+
+  <div class="veil" id="veil"></div>
+  <div class="panel" id="panel" role="dialog" aria-label="Performer controls">
+    <div class="status" id="status">Nothing armed</div>
+    <h2>Force a card</h2>
+    <div class="grid" id="values"></div>
+    <div class="suits" id="suits"></div>
+    <h2>Exact line</h2>
+    <div class="chips" id="chips"></div>
+    <textarea id="exact" placeholder="Type the line the next press should print"></textarea>
+    <div class="row"><button id="useExact">Arm this line</button><button id="disarm">Disarm</button></div>
+    <div class="row4">
+      <button id="sound">Sound on</button>
+      <button id="reset">Count 0000</button>
+      <button id="clearPaper">Clear paper</button>
+      <button id="close">Close</button>
+    </div>
+  </div>
+
+<script>
+'use strict';
+// Exact lines from firmware/src/config.h (PRESET_LINES). Edit freely.
+const PRESET_LINES = [
+  'The name you are thinking of begins with the letter that ends your own.',
+  'You will choose a card. You will choose the one I have already seen.',
+  'Look under your chair. The oracle left something for you.',
+];
+const HEADER = '~ THE ORACLE SPEAKS ~';
+const FOOTER = 'It will not be written again.';
+const VALUES = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King'];
+const VALUE_KEYS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const SUITS = [['Clubs','\u2663'],['Hearts','\u2665'],['Spades','\u2660'],['Diamonds','\u2666']];
+
+const $ = (id) => document.getElementById(id);
+const press = $('press'), hint = $('hint'), chute = $('chute'), eyeEl = $('eye');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('oracle.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('oracle.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+let count = store.get('count', 0);
+let soundOn = store.get('sound', true);
+let armed = null;            // {type:'card', label} or {type:'line', text}
+let busy = false, ready = false;
+
+// ------------------------------------------------------------------ the eye
+const N = 12, pixels = [];
+for (let i = 0; i < N; i++) {
+  const p = document.createElement('div');
+  p.className = 'px';
+  const a = (i / N) * Math.PI * 2 - Math.PI / 2;
+  p.style.transform = `translate(${Math.cos(a) * 82}px, ${Math.sin(a) * 82}px)`;
+  eyeEl.appendChild(p); pixels.push(p);
+}
+let eyeMode = 'wake', lastIdle = 0, ackUntil = 0, ackStart = 0;
+const idleVals = new Array(N).fill(14);
+function setPx(p, r, g, b) {
+  const c = `rgb(${r|0},${g|0},${b|0})`;
+  p.style.background = c;
+  const glow = Math.max(r, g, b);
+  p.style.boxShadow = glow > 12 ? `0 0 ${6 + glow / 9}px ${glow / 40}px ${c}` : 'none';
+}
+function eyeFrame(now) {
+  let lens = 0;
+  if (now < ackUntil) {                     // two dips, like a guttering candle
+    const k = (now - ackStart) % 420;
+    const on = k > 90 && k < 300;
+    for (const p of pixels) on ? setPx(p, 150, 26, 0) : setPx(p, 6, 2, 0);
+  } else if (eyeMode === 'think') {         // slow violet swirl (firmware onToken)
+    const t = now / 400;
+    for (let i = 0; i < N; i++) {
+      const w = 0.5 + 0.5 * Math.sin(t + (i * 6.2832) / N);
+      setPx(pixels[i], (20 + 70 * w) * 1.7, 0, (40 + 120 * w) * 1.5);
+    }
+    lens = 0.6 + 0.4 * Math.sin(now / 300);
+  } else if (eyeMode === 'print') {
+    const f = 0.85 + 0.15 * Math.sin(now / 90);
+    for (const p of pixels) setPx(p, 230 * f, 36 * f, 0);
+    lens = 0.25;
+  } else if (eyeMode === 'wake') {
+    const f = 0.5 + 0.5 * Math.sin(now / 700);
+    for (const p of pixels) setPx(p, 20 + 30 * f, 6 + 4 * f, 0);
+  } else {                                  // idle ember flicker (firmware eyeIdle)
+    if (now - lastIdle > 60) {
+      lastIdle = now;
+      for (let i = 0; i < N; i++) idleVals[i] = 10 + Math.floor(Math.random() * 18);
+    }
+    for (let i = 0; i < N; i++) { const f = idleVals[i] * 4.6; setPx(pixels[i], f, f / 6, 0); }
+  }
+  document.documentElement.style.setProperty('--lens-glow', lens.toFixed(3));
+  requestAnimationFrame(eyeFrame);
+}
+requestAnimationFrame(eyeFrame);
+function eyeAck(times) { ackStart = performance.now(); ackUntil = ackStart + 420 * times; }
+
+// ------------------------------------------------------------------ sound
+let ac = null, humNodes = null;
+function audio() {
+  if (!soundOn) return null;
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function humStart() {
+  const a = audio(); if (!a || humNodes) return;
+  const g = a.createGain(); g.gain.value = 0; g.connect(a.destination);
+  const o1 = a.createOscillator(); o1.type = 'sine'; o1.frequency.value = 55;
+  const o2 = a.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 82.4;
+  const g2 = a.createGain(); g2.gain.value = 0.25;
+  const lfo = a.createOscillator(); lfo.frequency.value = 3.1;
+  const lg = a.createGain(); lg.gain.value = 0.012;
+  lfo.connect(lg); lg.connect(g.gain);
+  o1.connect(g); o2.connect(g2); g2.connect(g);
+  [o1, o2, lfo].forEach((o) => o.start());
+  g.gain.setTargetAtTime(0.05, a.currentTime, 0.3);
+  humNodes = { g, osc: [o1, o2, lfo] };
+}
+function humStop() {
+  if (!humNodes || !ac) return;
+  const { g, osc } = humNodes; humNodes = null;
+  g.gain.cancelScheduledValues(ac.currentTime);
+  g.gain.setTargetAtTime(0, ac.currentTime, 0.15);
+  setTimeout(() => osc.forEach((o) => { try { o.stop(); } catch (e) {} }), 900);
+}
+let noiseBuf = null;
+function tick(len = 0.018, freq = 3200, vol = 0.05) {
+  const a = audio(); if (!a) return;
+  if (!noiseBuf) {
+    noiseBuf = a.createBuffer(1, a.sampleRate * 0.5, a.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const s = a.createBufferSource(); s.buffer = noiseBuf;
+  const f = a.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2;
+  const g = a.createGain(); g.gain.setValueAtTime(vol, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + len);
+  s.connect(f); f.connect(g); g.connect(a.destination);
+  s.start(0, Math.random() * 0.4, len + 0.02);
+}
+const feed = () => tick(0.16, 900, 0.06);
+
+// ------------------------------------------------------------------ the model (in a worker)
+const worker = new Worker('web/worker.js');
+const pending = new Map();
+let nextId = 1;
+worker.onmessage = (e) => {
+  const m = e.data;
+  if (m.type === 'ready') { ready = true; eyeMode = 'idle'; press.disabled = false; hint.textContent = 'press'; }
+  else if (m.type === 'error' && !m.id) wakeFailed();
+  else if (m.type === 'line' || m.type === 'error') { const r = pending.get(m.id); if (r) { pending.delete(m.id); r(m); } }
+};
+worker.onerror = () => wakeFailed();
+function wakeFailed() { if (ready) return; ready = true; eyeMode = 'idle'; press.disabled = false; hint.textContent = 'press'; }
+worker.postMessage({ type: 'load', base: new URL('./', location.href).href });
+setTimeout(() => { if (!ready) hint.textContent = 'still waking'; }, 6000);
+
+function ask(card) {
+  return new Promise((resolve) => {
+    const id = nextId++;
+    pending.set(id, resolve);
+    worker.postMessage({ type: 'prophesy', id, card });
+    setTimeout(() => { if (pending.has(id)) { pending.delete(id); resolve({ type: 'error', message: 'timeout' }); } }, 25000);
+  });
+}
+const EMERGENCY = 'The spirits are quiet tonight. They are listening to you instead.';
+
+// ------------------------------------------------------------------ the receipt
+let current = null;
+function tearOff(el) {
+  if (!el || el.classList.contains('torn')) return;
+  el.classList.add('torn');
+  feed();
+  setTimeout(() => el.remove(), 700);
+  if (current === el) current = null;
+}
+function line(cls, text) { const d = document.createElement('div'); d.className = cls; d.textContent = text; return d; }
+function follow() {
+  const r = current && current.getBoundingClientRect();
+  if (r && r.bottom > window.innerHeight - 30) window.scrollTo({ top: window.scrollY + (r.bottom - window.innerHeight) + 40, behavior: 'smooth' });
+}
+async function printReceipt(text, no) {
+  const el = document.createElement('div');
+  el.className = 'receipt';
+  el.setAttribute('role', 'status');
+  chute.appendChild(el);
+  current = el;
+  el.addEventListener('click', () => { if (!busy) tearOff(el); });
+  const rule = '- - - - - - - - - - - - - - - -';
+  for (const [cls, t] of [['c', HEADER], ['rule', rule]]) { el.appendChild(line(cls, t)); feed(); await sleep(260); }
+  const body = document.createElement('div'); body.className = 'body';
+  const span = document.createElement('span'); const caret = document.createElement('span'); caret.className = 'caret';
+  body.append(span, caret); el.appendChild(body);
+  await sleep(350);
+  for (const ch of text) {
+    span.textContent += ch;
+    if (ch !== ' ') tick();
+    follow();
+    await sleep(ch === ' ' ? 26 : '.,:;!?'.includes(ch) ? 240 : 34 + Math.random() * 30);
+  }
+  caret.remove();
+  await sleep(300);
+  el.appendChild(line('rule', rule)); feed(); await sleep(200);
+  el.appendChild(line('c small', 'Prophecy No. ' + String(no).padStart(4, '0'))); feed(); await sleep(200);
+  el.appendChild(line('c small', FOOTER)); feed(); follow();
+  await sleep(300);
+  return el;
+}
+
+// ------------------------------------------------------------------ a press
+async function prophesy() {
+  if (busy || !ready) return;
+  busy = true;
+  press.classList.add('down'); setTimeout(() => press.classList.remove('down'), 140);
+  press.disabled = true;
+  hint.textContent = '';
+  tearOff(current);
+  const use = armed; armed = null; renderArmed();
+  eyeMode = 'think'; humStart();
+  if (navigator.vibrate) navigator.vibrate([60, 120, 40, 200, 60, 160, 40]);
+  const t0 = performance.now(), minThink = 2100 + Math.random() * 900;
+  let text;
+  if (use && use.type === 'line') { text = use.text; }
+  else {
+    const r = await ask(use && use.type === 'card' ? use.label : null);
+    text = r.type === 'line' ? r.text : EMERGENCY;
+    window.__lastResult = r;
+  }
+  const wait = minThink - (performance.now() - t0);
+  if (wait > 0) await sleep(wait);
+  humStop();
+  eyeMode = 'print';
+  count += 1; store.set('count', count); renderCount();
+  await printReceipt(text, count);
+  eyeMode = 'idle';
+  busy = false; press.disabled = false; hint.textContent = 'press';
+}
+press.addEventListener('click', prophesy);
+document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+
+// ------------------------------------------------------------------ performer controls
+const panel = $('panel'), veil = $('veil');
+let pickValue = -1;
+function openPanel() { panel.classList.add('open'); veil.classList.add('open'); pickValue = -1; renderPicker(); if (navigator.vibrate) navigator.vibrate(15); }
+function closePanel() { panel.classList.remove('open'); veil.classList.remove('open'); document.activeElement && document.activeElement.blur && document.activeElement.blur(); }
+function arm(a) { armed = a; renderArmed(); closePanel(); eyeAck(2); }
+function renderArmed() {
+  $('status').textContent = !armed ? 'Nothing armed' : armed.type === 'card' ? 'Next press names the ' + armed.label : 'Next press prints your line';
+  $('armdot').classList.toggle('on', !!armed);
+}
+function renderCount() { $('reset').textContent = 'Count ' + String(count).padStart(4, '0'); }
+function renderSound() { $('sound').textContent = soundOn ? 'Sound on' : 'Sound off'; }
+function renderPicker() { [...$('values').children].forEach((b, i) => b.classList.toggle('sel', i === pickValue)); }
+
+VALUE_KEYS.forEach((k, i) => {
+  const b = document.createElement('button'); b.textContent = k;
+  b.addEventListener('click', () => { pickValue = i; renderPicker(); });
+  $('values').appendChild(b);
+});
+SUITS.forEach(([name, sym], i) => {
+  const b = document.createElement('button'); b.textContent = sym; b.setAttribute('aria-label', name);
+  if (i % 2) b.className = 'red';
+  b.addEventListener('click', () => { if (pickValue < 0) { $('status').textContent = 'Pick a value first'; return; } arm({ type: 'card', label: VALUES[pickValue] + ' of ' + name }); });
+  $('suits').appendChild(b);
+});
+PRESET_LINES.forEach((t) => {
+  const b = document.createElement('button'); b.textContent = t;
+  b.addEventListener('click', () => arm({ type: 'line', text: t }));
+  $('chips').appendChild(b);
+});
+$('useExact').addEventListener('click', () => {
+  const t = $('exact').value.replace(/\s+/g, ' ').trim();
+  if (!t) { $('status').textContent = 'Type a line first'; return; }
+  arm({ type: 'line', text: t });
+});
+$('disarm').addEventListener('click', () => { armed = null; renderArmed(); closePanel(); eyeAck(1); });
+$('sound').addEventListener('click', () => { soundOn = !soundOn; store.set('sound', soundOn); renderSound(); if (!soundOn) humStop(); });
+$('reset').addEventListener('click', () => { count = 0; store.set('count', 0); renderCount(); });
+$('clearPaper').addEventListener('click', () => { tearOff(current); closePanel(); });
+$('close').addEventListener('click', closePanel);
+veil.addEventListener('click', closePanel);
+
+// long-press the top-left corner (about 2/3 of a second) to open the panel
+let holdTimer = 0;
+const corner = $('corner');
+corner.addEventListener('pointerdown', (e) => { e.preventDefault(); clearTimeout(holdTimer); holdTimer = setTimeout(openPanel, 650); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => corner.addEventListener(ev, () => clearTimeout(holdTimer)));
+corner.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener('contextmenu', (e) => { if (!e.target.closest('textarea')) e.preventDefault(); });
+
+renderArmed(); renderCount(); renderSound();
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

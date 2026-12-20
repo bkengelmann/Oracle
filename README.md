@@ -5,7 +5,24 @@ swirls violet while it thinks, and a receipt printer hands over a one-line
 prophecy that no person wrote. A tiny language model, trained from scratch
 for this prop, runs on the ESP32-S3 itself. No internet, no phone.
 
+## Web version
+
+`index.html` runs the same model in a phone browser, with no server
+(GitHub Pages: https://bkengelmann.github.io/Oracle/). Tap the brass button and
+a receipt prints a fresh prophecy letter by letter. It uses the same bad-line
+check and never prints a line it was taught word for word. After the first
+visit it works offline, and it can be added to the home screen.
+
+Performer controls: press and hold the top-left corner of the screen for
+about a second. Pick a card (value, then suit), or arm an exact line (a preset
+or your own). The eye dips twice when armed, and a faint dot sits in the
+top-left corner until the next press uses it.
+
 ```
+index.html       the web page
+web/             oracle-core.js (JS port of the model runner and filter),
+                 worker.js, known.bin (training-line hashes), icons
+sw.js            offline cache
 firmware/        ESP32-S3 firmware (PlatformIO)
   src/main.cpp      buttons, eye, printer, secret controls
   src/config.h      pins, printer settings, forced lines  <- edit this one
