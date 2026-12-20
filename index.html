@@ -122,11 +122,11 @@
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 31;
     background: #0c0a0e; border-top: 1px solid #2a2230;
     padding: 16px 16px calc(env(safe-area-inset-bottom) + 16px);
-    transform: translateY(105%); transition: transform .28s ease;
+    transform: translateY(105%); visibility: hidden; transition: transform .28s ease, visibility 0s .28s;
     font-family: -apple-system, system-ui, sans-serif; color: #9d93a3; font-size: 14px;
     max-height: 88vh; overflow-y: auto;
   }
-  .panel.open { transform: none; }
+  .panel.open { transform: none; visibility: visible; transition: transform .28s ease; }
   .panel h2 { margin: 2px 0 10px; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: #6c6272; font-weight: 600; }
   .panel .status { color: #c9a25a; margin-bottom: 14px; min-height: 1.3em; }
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 8px; }
@@ -199,7 +199,7 @@ const HEADER = '~ THE ORACLE SPEAKS ~';
 const FOOTER = 'It will not be written again.';
 const VALUES = ['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King'];
 const VALUE_KEYS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-const SUITS = [['Clubs','\u2663'],['Hearts','\u2665'],['Spades','\u2660'],['Diamonds','\u2666']];
+const SUITS = [['Clubs','\u2663\uFE0E'],['Hearts','\u2665\uFE0E'],['Spades','\u2660\uFE0E'],['Diamonds','\u2666\uFE0E']];
 
 const $ = (id) => document.getElementById(id);
 const press = $('press'), hint = $('hint'), chute = $('chute'), eyeEl = $('eye');
